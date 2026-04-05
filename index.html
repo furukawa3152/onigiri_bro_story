@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>いたるおじさんVSおにぎり太郎</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #faf6ef;
+      --paper-edge: #e8dfd0;
+      --ink: #3d3428;
+      --ink-soft: #5c5348;
+      --accent: #e8a598;
+      --accent2: #9bc4bc;
+      --shadow: rgba(61, 52, 40, 0.12);
+      --frame: #fffdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      background-image:
+        radial-gradient(ellipse 120% 80% at 50% -20%, rgba(232, 165, 152, 0.15), transparent 50%),
+        radial-gradient(ellipse 80% 50% at 100% 50%, rgba(155, 196, 188, 0.12), transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      line-height: 1.85;
+      font-size: clamp(0.95rem, 2.8vw, 1.05rem);
+    }
+
+    .decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .decor span {
+      position: absolute;
+      opacity: 0.12;
+      font-size: 1.2rem;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(8deg); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    header.book-cover {
+      text-align: center;
+      padding: 2.5rem 1.5rem 3rem;
+      margin-bottom: 1rem;
+    }
+
+    header.book-cover h1 {
+      font-family: "Yomogi", "Zen Maru Gothic", cursive;
+      font-size: clamp(1.75rem, 5vw, 2.35rem);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      margin: 0 0 1rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      max-width: 36em;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      background: rgba(255, 253, 248, 0.85);
+      border-radius: 1.25rem;
+      border: 2px dashed var(--paper-edge);
+      box-shadow: 0 8px 24px var(--shadow);
+    }
+
+    .spread {
+      margin-bottom: 3.5rem;
+      opacity: 0;
+      animation: rise 0.85s ease forwards;
+    }
+
+    .spread:nth-child(2) { animation-delay: 0.05s; }
+    .spread:nth-child(3) { animation-delay: 0.1s; }
+    .spread:nth-child(4) { animation-delay: 0.15s; }
+    .spread:nth-child(5) { animation-delay: 0.2s; }
+    .spread:nth-child(6) { animation-delay: 0.25s; }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .spread-inner {
+      background: var(--frame);
+      border-radius: 1.75rem;
+      padding: 1.25rem;
+      border: 3px solid var(--paper-edge);
+      box-shadow:
+        0 4px 0 rgba(232, 223, 208, 0.6),
+        0 12px 32px var(--shadow);
+    }
+
+    figure.spread-fig {
+      margin: 0 0 1.25rem;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      background: linear-gradient(180deg, #fff 0%, #f7f2ea 100%);
+      border: 2px solid var(--paper-edge);
+    }
+
+    figure.spread-fig img {
+      display: block;
+      width: 100%;
+      height: auto;
+      vertical-align: middle;
+    }
+
+    .text-block p {
+      margin: 0 0 1em;
+    }
+
+    .text-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .speech {
+      font-style: normal;
+      position: relative;
+      padding-left: 0.5rem;
+      border-left: 4px solid var(--accent2);
+      margin: 1rem 0 !important;
+      color: var(--ink-soft);
+    }
+
+    footer.epilogue {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 2rem 1rem;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    footer.epilogue .final-line {
+      font-family: "Yomogi", cursive;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-top: 0.5rem;
+    }
+
+    .rice-divider {
+      text-align: center;
+      font-size: 1.25rem;
+      letter-spacing: 0.5em;
+      margin: 2rem 0;
+      opacity: 0.35;
+    }
+
+    @media (min-width: 640px) {
+      .spread-inner {
+        padding: 1.75rem 2rem;
+      }
+      figure.spread-fig {
+        margin-bottom: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="decor" aria-hidden="true">
+    <span style="top:8%;left:4%">🍙</span>
+    <span style="top:22%;right:6%;animation-delay:-2s">✨</span>
+    <span style="top:45%;left:8%;animation-delay:-4s">🍙</span>
+    <span style="bottom:30%;right:10%;animation-delay:-1s">✨</span>
+    <span style="bottom:12%;left:12%;animation-delay:-3s">🍙</span>
+  </div>
+
+  <div class="wrap">
+    <header class="book-cover">
+      <h1>いたるおじさん<br />VS<br />おにぎり太郎</h1>
+      <p class="subtitle">
+        「いたるおじさんは、今日もおにぎりを握っています。いたるおじさんは、おにぎりを握って、みんなが笑顔になるのが大好きです。今日はどんなおにぎりを作ろうかな？　今日はどんなお客さんが来るのかな？　いたるおじさんのおにぎり三兄弟のお話。はじまりはじまり」
+      </p>
+    </header>
+
+    <article class="spread">
+      <div class="spread-inner">
+        <figure class="spread-fig">
+          <img src="images/image1.png" alt="明るいキッチンで炊飯器とアルタの米袋の前に立ついたるおじさんとネズミくん。対照的に、伝統的な羽釜と炭火の前に立つおにぎり太郎の対比イラスト" width="1200" height="675" loading="eager" />
+        </figure>
+        <div class="text-block">
+          <p>ここは、町のみんなを笑顔にする小さなおにぎり屋さん。店主のいたるおじさんは、ただの優しいおじさんではありません。実はおにぎり界を牛耳る「四天王」と呼ばれる強敵たちと料理バトルを繰り広げ、フレンチの坂井シェフ、ハヤブサのタツ、そして香りの魔術師倍賞美津子さんという3人の刺客を次々と打ち破ってきた凄腕の持ち主なのです。</p>
+          <p>そしていよいよ、四天王最後の一人、「おにぎり太郎」と対峙する日がやってきました。おにぎり太郎は、その名の通り、見るからにおにぎりのようにふっくらして美味しそうな顔つきをした男でした。</p>
+          <p>今回の対決ルールはシンプルかつ過酷でした。<strong>「具は一切なし。お互いに最高のお米と道具を用意し、究極の『塩むすび』を握ること」</strong></p>
+          <p>対決の前日、いたるおじさんの相棒であるネズミくんが、血相を変えて店に飛び込んできました。</p>
+          <p class="speech">「いたるおじさん、大変だよ！　おにぎり太郎の用意した素材が凄すぎる！　大分県の山奥で少ししか取れない幻のコシヒカリに、大分の名水。自分で鉄を打って作った特製の羽釜に、最高級の備長炭！　塩は3種類をブレンドして、海苔は有明海産の最高級品だって！」</p>
+          <p>ネズミくんは震えていました。「いたるおじさんは、どんな凄い道具で勝負するの？」</p>
+          <p>いたるおじさんはニコッと笑って答えました。</p>
+          <p class="speech">「大丈夫だよネズミくん。僕も奮発して、スーパーの『アルタ』で1キロ2500円もする一番高いお米を買ってきたよ！　お水は『マックスバリュ』で買った六甲のおいしい水（2リットル100円）だ」</p>
+          <p>「う、うーん……」「塩はもちろん『伯方の塩』さ！　そして道具は……『ベスト電器』で5万円もした最新型の3合炊き炊飯ジャーだ！　すごいだろう？」「う、うーん……」</p>
+          <p>ネズミくんは頭を抱えましたが、「いたるおじさんは道具じゃなくて技術で勝負だもんね！」と、あえて明るく励ますしかありませんでした。</p>
+        </div>
+      </div>
+    </article>
+
+    <div class="rice-divider" aria-hidden="true">🍙 · 🍙 · 🍙</div>
+
+    <article class="spread">
+      <div class="spread-inner">
+        <figure class="spread-fig">
+          <img src="images/image2.png" alt="真剣な表情で完璧な三角形のおにぎりを握るおにぎり太郎。羽釜と木樽のご飯と湯気のイラスト" width="1200" height="675" loading="lazy" />
+        </figure>
+        <div class="text-block">
+          <p>いよいよ決戦の朝。会場にはピンと張り詰めた空気が漂っていました。</p>
+          <p class="speech">「それでは、ゴー！　おにぎり！」</p>
+          <p>審査員の掛け声とともに、二人は一斉に動き出しました。おにぎり太郎は真っ赤に燃える備長炭を羽釜の下にくべ、大自然の恵みを閉じ込めるように豪快にご飯を炊き上げていきます。</p>
+          <p>一方、いたるおじさんはコンセントにプラグを差し込み、「ピッ」と炊飯ジャーのスイッチを押しました。</p>
+          <p>やがて、両者のご飯が炊きあがりました。おにぎり太郎は羽釜の蓋を開けると、もうもうと立ち上る湯気の中へ素手を突っ込みました。</p>
+          <p class="speech">「アッツ、アッツ、アッツ！」</p>
+          <p>そう言いながらも、流れるような美しい所作で、あっという間に完璧な三角形のおにぎりを握り上げました。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="spread">
+      <div class="spread-inner">
+        <figure class="spread-fig">
+          <img src="images/image3.png" alt="炊飯器から真っ直ぐご飯をつかもうとして叫ぶいたるおじさんと、驚いて見上げるネズミくんのコミカルなイラスト" width="1200" height="675" loading="lazy" />
+        </figure>
+        <div class="text-block">
+          <p>それを見たいたるおじさんは焦りました。「ぼ、僕も炊飯ジャーから直接いってみるか！」</p>
+          <p>しゃもじを使わずに素手でご飯をつかんだ瞬間……</p>
+          <p class="speech">「あっつい！！」</p>
+          <p>たまらずご飯をポロリと落としてしまいました。「無理したらダメだ……」と気を取り直し、いつも通りお茶碗に一度ご飯をよそって、フーフーと冷ましてから、伯方の塩をつけてギュッギュッと丁寧に握りました。</p>
+          <p class="speech">「できあがりました」</p>
+          <p>二つのおにぎりが審査員の前に並びました。その瞬間、いたるおじさんは息を呑みました。おにぎり太郎の握ったおにぎりは、お米が一粒一粒しっかりと立ち、照明を浴びてツヤツヤと宝石のように輝いていたのです。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="spread">
+      <div class="spread-inner">
+        <figure class="spread-fig">
+          <img src="images/image4.png" alt="おにぎりを味わういたるおじさんとおにぎり太郎。涙を流しながら食べる様子と、穏やかに微笑む様子のイラスト" width="1200" height="675" loading="lazy" />
+        </figure>
+        <div class="text-block">
+          <p>いたるおじさんはこれまで何千回、何万回とおにぎりを握ってきました。（ああ……僕が本当に握りたかった『理想のおにぎり』は、これだったのかもしれない）</p>
+          <p>そう直感したいたるおじさんは、居ても立っても居られず、思わず手を伸ばしておにぎり太郎の作品を食べてしまいました。</p>
+          <p class="speech">「パリッ！」</p>
+          <p>最高級の海苔が心地よい音を立て、口の中でご飯がホロホロと優しくほどけていきます。お米は甘く、ブレンドされた塩がその甘みを極限まで引き出していました。具など入っていなくても、永遠に食べ続けたくなる究極の味でした。</p>
+          <p class="speech">「おいしい……これが、僕の握りたかったおにぎりだ」</p>
+          <p>いたるおじさんはポロポロと涙を流し、「僕の負けです」と宣言するやいなや、脱兎のごとく会場から逃げ出してしまいました。</p>
+          <p>「いたるおじさんが負けた！？　ショックで命を絶ってしまうんじゃ……！」慌てたネズミくんが小さな足で必死におじさんの家まで追いかけると、中からガタゴトと物音がします。</p>
+          <p class="speech">「いたるおじさん！　早まるな！　いたるおじさんのおにぎりは温かくて美味しいよ！　死んじゃダメだ！」</p>
+          <p>泣きながらネズミくんがドアを開けると、そこには、パンパンに荷物を詰めたリュックを背負ういたるおじさんが立っていました。</p>
+          <p class="speech">「ん？　どうしたんだいネズミくん。死ぬなんて、そんなわけないじゃないか」</p>
+          <p>いたるおじさんの目は、キラキラと輝いていました。「僕はおにぎり太郎のおにぎりを食べて感動したんだ。おにぎりには、まだまだ無限の可能性がある。僕のおにぎりも、もっともっと美味しくなる！　だから僕は、日本中、いや世界中を旅して、究極のおにぎりを作れるようになって帰ってくるよ。それまで、どうか店を頼む！」</p>
+          <p>その頃、会場では勝者のおにぎり太郎が、残されたいたるおじさんのおにぎりを一口かじっていました。スーパーの安い水、普通の塩、そして炊飯ジャーで炊いたご飯。それなのに、想像を遥かに超える深い旨味と、作り手の優しい温もりが詰まっていました。</p>
+          <p>「……もしこの男が、本当に素材と向き合い、技術を極めたとしたら、どれほどの化け物になるんだ？」おにぎり太郎はニヤッと笑い、約束だった「敗者の店を潰す」という条件を保留にすることに決めました。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="spread">
+      <div class="spread-inner">
+        <figure class="spread-fig">
+          <img src="images/image5.png" alt="旅立ついたるおじさんが荷物のカートを引き、泣きながら手を振るネズミくんにおにぎり屋の前で別れを告げるイラスト" width="1200" height="675" loading="lazy" />
+        </figure>
+        <div class="text-block">
+          <p>こうして、いたるおじさんの長い長いおにぎり修行の旅が始まりました。彼が再びこの町に帰り、おにぎり太郎との再戦を果たすのは、ここから3年後のこと。</p>
+        </div>
+      </div>
+    </article>
+
+    <footer class="epilogue">
+      <p class="final-line">いたるおじさんのおにぎり三兄弟の物語は、まだまだ終わらないのです。</p>
+      <p>🍙</p>
+    </footer>
+  </div>
+</body>
+</html>
